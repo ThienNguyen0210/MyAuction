@@ -1,0 +1,28 @@
+# =========================================
+# English language file for MyAuction
+# =========================================
+player-only: "&cOnly players can use this command."
+no-permission: "&cYou don't have permission to use this command."
+reload-success: "&aConfig and language reloaded successfully!"
+
+no-item-in-hand: "&cYou are not holding any item!"
+invalid-price: "&cInvalid price! Please enter a number."
+sell-success: "&aItem listed successfully for: &e%price%"
+sell-error: "&cSystem error while saving the item!"
+sell-usage: "&cUsage: /ah sell <price>"
+
+cannot-buy-own: "&cYou cannot buy your own item!"
+not-enough-money: "&cNot enough money"
+buy-success: "&aPurchase successful!"
+
+collect-success: "&aItem collected successfully!"
+collection-load-error: "&cError loading the collection storage!"
+
+expired-reclaimed: "&aExpired item collected successfully!"
+expired-load-error: "&cError loading the expired storage!"
+
+cancel-success: "&aThe item has been cancelled and moved to the collection storage!"
+cancel-owner-only: "&cYou can only cancel your own items!"
+cancel-error: "&cError while recovering: %error%"
+
+system-error: "&cSystem error!"

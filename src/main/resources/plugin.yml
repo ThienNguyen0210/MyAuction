@@ -1,0 +1,22 @@
+name: MyAuction
+version: '${project.version}'
+main: org.ThienDev.Main
+api-version: '1.14'
+authors: [ThienDev]
+
+# Đăng ký các plugin phụ thuộc
+
+commands:
+  ah:
+    description: Lệnh chính của hệ thống đấu giá
+    usage: /ah
+    aliases: [auction, auctionhouse]
+
+# Quyền hạn (Permissions) cho lệnh
+permissions:
+  myauction.use:
+    description: Quyền truy cập vào lệnh ah
+    default: true
+  myauction.admin:
+    description: Quyền quản trị hệ thống đấu giá
+    default: op

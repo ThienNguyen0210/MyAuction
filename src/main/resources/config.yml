@@ -1,0 +1,172 @@
+# =========================================================
+#  MyAuction - config.yml
+# =========================================================
+
+# Ngôn ngữ hiển thị (khớp với file lang/<language>.yml)
+language: vi
+
+# Thời gian mặc định 1 vật phẩm được rao bán nếu người chơi không chỉ định
+# Định dạng: <số><đơn vị>  (s = giây, m = phút, h = giờ, d = ngày, w = tuần)
+auction-duration: "7d"
+
+# =========================================================
+#  TIÊU ĐỀ CÁC GIAO DIỆN (GUI)
+# =========================================================
+gui-title:
+  auction-house: "&a&lChợ Đen"
+  collection: "&6&lKho thu hồi"
+  expired: "&c&lKho vật phẩm hết hạn"
+  confirm-purchase: "&eXác nhận mua hàng"
+  history: "&bLịch sử giao dịch"
+# =========================================================
+#  NÚT CHỨC NĂNG TRONG AHGui / ExpiredGui
+# =========================================================
+buttons:
+  collection-button:
+    slot: 49
+    material: CHEST
+    name: "&6Kho thu hồi"
+    lore:
+      - "&7Bạn có &e%count% &7vật phẩm"
+      - "&7đang chờ trong kho thu hồi"
+  expired-button:
+    slot: 48
+    material: POISONOUS_POTATO
+    name: "&dKho vật phẩm hết hạn"
+    lore:
+      - "&7Bạn có &e%count% &7vật phẩm"
+      - "&7đã hết hạn"
+  prev-page-button:
+    slot: 45
+    material: GREEN_STAINED_GLASS_PANE
+    name: "&eTrang trước"
+  next-page-button:
+    slot: 53
+    material: GREEN_STAINED_GLASS_PANE
+    name: "&eTrang sau"
+  confirm-button:
+    name: "&a&lXÁC NHẬN MUA"
+    slot: 15
+  cancel-button:
+    name: "&c&lHỦY"
+    slot: 11
+  sort-button:
+    slot: 50
+    material: HOPPER
+    name: "&bSắp xếp: &f%order%"
+    lore:
+      - "&7Bấm để đổi thứ tự hiển thị"
+  history-button:
+    slot: 46
+    material: BOOK
+    name: "&eLịch sử giao dịch"
+    lore:
+      - "&7Xem &e%count% &7giao dịch gần nhất"
+# =========================================================
+#  ĐỊNH DẠNG HIỂN THỊ VẬT PHẨM TRONG AHGui
+# =========================================================
+# Mỗi loại tiền tệ ("money" hoặc "points") có thể có kiểu hiển thị riêng,
+# để người chơi phân biệt ngay item nào rao bán bằng Xu và item nào bán bằng Points,
+# mà KHÔNG làm thay đổi item thật (item gốc vẫn được lưu nguyên bản trong DB).
+#
+# Placeholder dùng được trong lore:
+#   %price%      - giá bán
+#   %currency%   - nhãn tiền tệ (currency-label bên dưới)
+#   %type%       - giá trị gốc của cột "type" trong DB (money / points)
+#   %owner%      - tên người bán
+#   %time_left%  - thời gian còn lại trước khi hết hạn
+item-display:
+
+  # --- Vật phẩm rao bán bằng tiền (Vault Economy) ---
+  money:
+    currency-label: "$"
+    # Ký tự/biểu tượng thêm vào trước tên item để làm "icon" nhận diện loại tiền tệ
+    symbol: ""
+    name-color: "&f"
+    glow: false
+    lore:
+      - ""
+      - "&f------------------------------"
+      - "&7Người bán: &f%owner%"
+      - "&7Giá: &a%price% %currency%"
+      - "&7%time_left%"
+      - ""
+      - "&eNhấn để mua"
+
+  # --- Vật phẩm rao bán bằng PlayerPoints ---
+  points:
+    currency-label: "⛁"
+    symbol: ""
+    name-color: "&f"
+    glow: false
+    lore:
+      - ""
+      - "&f------------------------------"
+      - "&7Người bán: &f%owner%"
+      - "&7Giá: &e%price% %currency%"
+      - "&7%time_left%"
+      - ""
+      - "&eNhấn để mua"
+
+  # --- Vật phẩm đã hết hạn, hiển thị trong Kho vật phẩm hết hạn (ExpiredGui) ---
+  # Placeholder khả dụng: %item% (tên gốc của vật phẩm)
+  # beta không còn sử dụng
+  expired:
+    symbol: "&8✖ "
+    name-color: "&7"
+    lore:
+      - "&7Vật phẩm &f%item% &7đã hết hạn rao bán."
+      - "&7Nhấn để nhận lại vào túi đồ."
+
+# Dự phòng: chỉ dùng nếu item-display.<type>.lore không tồn tại (cấu hình cũ)
+item-lore:
+  - "&7Người bán: &f%owner%"
+  - "&7Giá: &6%price% %type%"
+  - "&7%time_left%"
+
+# =========================================================
+#  QUYỀN HẠN / GIỚI HẠN
+# =========================================================
+limits:
+  # Số lượng item tối đa 1 người chơi được rao bán cùng lúc, dùng khi người chơi
+  # KHÔNG có quyền "myauction.amount.<số>" nào. 0 = không giới hạn.
+  #
+  # Nếu người chơi có quyền dạng myauction.amount.<số> (vd: myauction.amount.10),
+  # số đó sẽ ĐƯỢC ƯU TIÊN thay cho giá trị mặc định này (lấy số lớn nhất nếu có
+  # nhiều quyền amount). Ví dụ: myauction.amount.1 chỉ cho phép rao bán 1 item.
+  # OP luôn không giới hạn.
+  max-listings-per-player: 5
+
+  # Giới hạn giá bán riêng cho từng loại tiền tệ
+  money:
+    min-price: 1.0
+    max-price: 1000000.0
+  points:
+    min-price: 10.0
+    max-price: 100000.0
+# =========================================================
+#  THUẾ GIAO DỊCH (TAX)
+# =========================================================
+# Người mua LUÔN trả đủ giá niêm yết. Thuế chỉ trừ vào phần người bán nhận được:
+# ví dụ rate: 5.0 nghĩa là người bán chỉ nhận 95% giá bán, 5% còn lại bị trừ đi
+# (không cộng cho ai - đơn giản là bị mất, dùng để mô phỏng "phí sàn").
+# Đơn vị: phần trăm (%). 0 = không thu thuế. Giá trị hợp lệ: 0 - 100.
+tax:
+  money:
+    rate: 5.0
+  points:
+    rate: 5.0
+# =========================================================
+#  LỊCH SỬ GIAO DỊCH (HistoryGui)
+# =========================================================
+# size = số slot của HistoryGui = số giao dịch gần nhất được lưu lại.
+# Nên là bội số của 9 (giới hạn Bukkit), tối đa 54 (6 hàng). Giá trị không hợp lệ
+# sẽ tự động được làm tròn lên bội số của 9 gần nhất khi mở GUI.
+history:
+  size: 54
+  lore:
+    - ""
+    - "&f------------------------------"
+    - "&7Người mua: &f%buyer%"
+    - "&7Ngày mua: &f%date%"
+    - "&7Giá: &a%price% %currency%"

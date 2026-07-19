@@ -1,0 +1,37 @@
+# =========================================
+# File ngôn ngữ Tiếng Việt cho MyAuction
+# =========================================
+player-only: "&cChỉ người chơi mới có thể dùng lệnh này."
+no-permission: "&cBạn không có quyền sử dụng lệnh này."
+reload-success: "&aĐã tải lại cấu hình và ngôn ngữ thành công!"
+
+no-item-in-hand: "&cBạn không cầm item nào trên tay!"
+invalid-price: "&cGiá không hợp lệ! Vui lòng nhập số."
+sell-success: "&aĐã đăng bán item thành công với giá: &e%price%"
+sell-error: "&cLỗi hệ thống khi lưu item!"
+sell-usage: "&cCách dùng: /ah sell <giá>"
+playerpoints-not-available: "&cMáy chủ chưa cài PlayerPoints nên không thể bán bằng Points!"
+price-too-low: "&cGiá bán quá thấp! Giá tối thiểu là &e%min%"
+price-too-high: "&cGiá bán quá cao! Giá tối đa là &e%max%"
+sell-limit-reached: "&cBạn đã đạt giới hạn &e%limit% &cvật phẩm đang rao bán cùng lúc!"
+
+cannot-buy-own: "&cBạn không thể mua vật phẩm của chính mìnhsa!"
+not-enough-money: "&cKhông đủ tiền"
+buy-success: "&aBạn đã mua thành công!"
+
+collect-success: "&aĐã thu hồi vật phẩm thành công!"
+collection-load-error: "&cLỗi tải kho thu hồi!"
+expired-reclaimed: "&aĐã nhận lại vật phẩm hết hạn!"
+expired-load-error: "&cLỗi tải kho hết hạn!"
+item-unavailable: "&cVật phẩm này không còn khả dụng (đã được mua/hủy/hết hạn)!"
+cancel-success: "&aVật phẩm đã được hủy bán và chuyển vào kho thu hồi!"
+cancel-owner-only: "&cBạn chỉ có thể hủy bán vật phẩm của chính mình!"
+cancel-error: "&cLỗi khi thu hồi: %error%"
+points-disabled: "&cChức năng mua/bán bằng Points hiện không khả dụng!"
+not-enough-points: "&cKhông đủ tiền"
+item-sold: "&aVật phẩm của bạn đã được &e%buyer% &amua với giá &e%price% %currency% &a(đã trừ &e%tax_rate%% &athuế)!"
+system-error: "&cLỗi hệ thống!"
+sort-order-newest: "&fMới nhất trước"
+sort-order-oldest: "&fCũ nhất trước"
+currency-money: "Xu"
+currency-points: "Points"
